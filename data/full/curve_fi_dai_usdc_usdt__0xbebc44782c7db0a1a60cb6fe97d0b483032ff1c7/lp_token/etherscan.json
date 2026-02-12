@@ -1,0 +1,682 @@
+{
+  "code": {
+    "address": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490",
+    "etherscan_code_url": "https://etherscan.io/address/0x6c3f90f043a72fa612cbac8115ee7e52bde6e490#code",
+    "contract_name": "Vyper_contract",
+    "compiler_version": "vyper:0.2.4",
+    "optimization": "N/A",
+    "language": "vyper",
+    "constructor_args_hex": "000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001643757276652e6669204441492f555344432f555344540000000000000000000000000000000000000000000000000000000000000000000000000000000000043343727600000000000000000000000000000000000000000000000000000000",
+    "creation_bytecode": {
+      "size_bytes": 3151,
+      "keccak256": "0x9d5d2de0e34ec70a671caddd749fe24d6cbd5bcc98495a4fc61d78b40a9cf0f0",
+      "sha256": "3513bb0499b965656d8cefc21ba992b4caf13a522ea25fd676f2776c8da0d14f"
+    },
+    "abi": [
+      {
+        "name": "Transfer",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_from",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "_to",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "_value",
+            "indexed": false
+          }
+        ],
+        "anonymous": false,
+        "type": "event"
+      },
+      {
+        "name": "Approval",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_owner",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "_spender",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "_value",
+            "indexed": false
+          }
+        ],
+        "anonymous": false,
+        "type": "event"
+      },
+      {
+        "outputs": [],
+        "inputs": [
+          {
+            "type": "string",
+            "name": "_name"
+          },
+          {
+            "type": "string",
+            "name": "_symbol"
+          },
+          {
+            "type": "uint256",
+            "name": "_decimals"
+          },
+          {
+            "type": "uint256",
+            "name": "_supply"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "name": "set_minter",
+        "outputs": [],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_minter"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 36247
+      },
+      {
+        "name": "set_name",
+        "outputs": [],
+        "inputs": [
+          {
+            "type": "string",
+            "name": "_name"
+          },
+          {
+            "type": "string",
+            "name": "_symbol"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 178069
+      },
+      {
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ],
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 1211
+      },
+      {
+        "name": "allowance",
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_owner"
+          },
+          {
+            "type": "address",
+            "name": "_spender"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 1549
+      },
+      {
+        "name": "transfer",
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 74832
+      },
+      {
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_from"
+          },
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 111983
+      },
+      {
+        "name": "approve",
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_spender"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 39078
+      },
+      {
+        "name": "mint",
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 75808
+      },
+      {
+        "name": "burnFrom",
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function",
+        "gas": 75826
+      },
+      {
+        "name": "name",
+        "outputs": [
+          {
+            "type": "string",
+            "name": ""
+          }
+        ],
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 7823
+      },
+      {
+        "name": "symbol",
+        "outputs": [
+          {
+            "type": "string",
+            "name": ""
+          }
+        ],
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 6876
+      },
+      {
+        "name": "decimals",
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ],
+        "inputs": [],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 1481
+      },
+      {
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ],
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "gas": 1665
+      }
+    ]
+  },
+  "creator": {
+    "address": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490",
+    "etherscan_address_url": "https://etherscan.io/address/0x6c3f90f043a72fa612cbac8115ee7e52bde6e490",
+    "creator_address": "0xbabe61887f1de2713c6f97e567623453d3c79f67",
+    "creator_label": "Curve: Deployer 2",
+    "creation_tx": "0xa7d90e460bed56181e41b74d143ec98fe097c8391700e4e0788f5282053694f8",
+    "creation_tx_label": "5 yrs 159 days ago"
+  },
+  "abi_summary": {
+    "present": true,
+    "functions_count": 13,
+    "events_count": 2,
+    "has_constructor": true,
+    "constructor_inputs": [
+      {
+        "type": "string",
+        "name": "_name"
+      },
+      {
+        "type": "string",
+        "name": "_symbol"
+      },
+      {
+        "type": "uint256",
+        "name": "_decimals"
+      },
+      {
+        "type": "uint256",
+        "name": "_supply"
+      }
+    ],
+    "functions": [
+      {
+        "signature": "allowance(address,address)",
+        "selector": "0xdd62ed3e",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_owner"
+          },
+          {
+            "type": "address",
+            "name": "_spender"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "approve(address,uint256)",
+        "selector": "0x095ea7b3",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_spender"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "balanceOf(address)",
+        "selector": "0x70a08231",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "burnFrom(address,uint256)",
+        "selector": "0x79cc6790",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "decimals()",
+        "selector": "0x313ce567",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "mint(address,uint256)",
+        "selector": "0x40c10f19",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "name()",
+        "selector": "0x06fdde03",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "string",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "set_minter(address)",
+        "selector": "0x1652e9fc",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_minter"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "set_name(string,string)",
+        "selector": "0xe1430e06",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "string",
+            "name": "_name"
+          },
+          {
+            "type": "string",
+            "name": "_symbol"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "symbol()",
+        "selector": "0x95d89b41",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "string",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "totalSupply()",
+        "selector": "0x18160ddd",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "transfer(address,uint256)",
+        "selector": "0xa9059cbb",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "transferFrom(address,address,uint256)",
+        "selector": "0x23b872dd",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_from"
+          },
+          {
+            "type": "address",
+            "name": "_to"
+          },
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "signature": "Approval(address,address,uint256)",
+        "topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+        "anonymous": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_owner",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "_spender",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "_value",
+            "indexed": false
+          }
+        ],
+        "indexed": [
+          "_owner",
+          "_spender"
+        ]
+      },
+      {
+        "signature": "Transfer(address,address,uint256)",
+        "topic0": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "anonymous": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "_from",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "_to",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "_value",
+            "indexed": false
+          }
+        ],
+        "indexed": [
+          "_from",
+          "_to"
+        ]
+      }
+    ]
+  },
+  "constructor_args_decoded": {
+    "args_hex": "000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001643757276652e6669204441492f555344432f555344540000000000000000000000000000000000000000000000000000000000000000000000000000000000043343727600000000000000000000000000000000000000000000000000000000",
+    "types": [
+      "string",
+      "string",
+      "uint256",
+      "uint256"
+    ],
+    "names": [
+      "_name",
+      "_symbol",
+      "_decimals",
+      "_supply"
+    ],
+    "values": [
+      {
+        "type": "string",
+        "name": "_name",
+        "value": "Curve.fi DAI/USDC/USDT"
+      },
+      {
+        "type": "string",
+        "name": "_symbol",
+        "value": "3Crv"
+      },
+      {
+        "type": "uint256",
+        "name": "_decimals",
+        "value": 18
+      },
+      {
+        "type": "uint256",
+        "name": "_supply",
+        "value": 0
+      }
+    ]
+  },
+  "files": {
+    "source": {
+      "path": "data/full/curve_fi_dai_usdc_usdt__0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7/lp_token/source/vyper_contract__0x6c3f90f043a72fa612cbac8115ee7e52bde6e490.vy",
+      "lines": 167,
+      "bytes": 5575,
+      "sha256": "6b0f02a7c71edcff35b73a7fce818828ad0e08c80906cbafd8053348780a4178"
+    },
+    "abi": {
+      "path": "data/full/curve_fi_dai_usdc_usdt__0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7/lp_token/abi/abi__0x6c3f90f043a72fa612cbac8115ee7e52bde6e490.json",
+      "bytes": 4957,
+      "sha256": "8abc910954ab3856e0ebb5c142ad76e23d80c9e3a94790668ee31951ff666ff1"
+    }
+  }
+}

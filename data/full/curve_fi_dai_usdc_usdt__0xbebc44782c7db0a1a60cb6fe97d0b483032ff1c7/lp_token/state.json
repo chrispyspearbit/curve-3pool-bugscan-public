@@ -1,0 +1,8 @@
+{
+  "name": "Curve.fi DAI/USDC/USDT",
+  "symbol": "3Crv",
+  "decimals": 18,
+  "total_supply_raw": "156141347920564412287319491",
+  "minter": "0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7",
+  "minter_via": "storage_slot:6"
+}

@@ -1,0 +1,699 @@
+{
+  "generated_at": "2026-02-12T18:26:01+00:00",
+  "contract": "contracts/curve_3pool.vy",
+  "full_info": "data/FULL_INFO.json",
+  "function_count": 33,
+  "external_mutating_count": 17,
+  "findings": [
+    {
+      "id": "NO_LOCK_WITHDRAW_ADMIN_FEES",
+      "severity": "medium",
+      "title": "External token-moving function without nonreentrant lock",
+      "function": "withdraw_admin_fees",
+      "line": 810,
+      "detail": "`withdraw_admin_fees` does token I/O (raw_call/transfer) but has no `@nonreentrant`. Validate call graph and external call ordering manually."
+    },
+    {
+      "id": "ADMIN_OWNER_SURFACE",
+      "severity": "low",
+      "title": "Large owner-privileged control surface",
+      "line": 703,
+      "detail": "Owner-gated mutating functions exist: ramp_A(), stop_ramp_A(), commit_new_fee(), apply_new_fee(), revert_new_parameters(), commit_transfer_ownership(), apply_transfer_ownership(), revert_transfer_ownership(), withdraw_admin_fees(), donate_admin_fees(), kill_me(), unkill_me(). Review governance / key management assumptions."
+    },
+    {
+      "id": "KILL_SWITCH_EXPIRED",
+      "severity": "info",
+      "title": "Kill switch window has expired",
+      "line": null,
+      "detail": "`kill_deadline` (1604598978) is before snapshot timestamp (1770920735); `kill_me()` should be permanently disabled by design."
+    },
+    {
+      "id": "ADMIN_FEE_MAXED",
+      "severity": "info",
+      "title": "Admin fee is currently 100% of swap fee component",
+      "line": null,
+      "detail": "Current snapshot shows `admin_fee_fraction = 1.0`. This is configuration/economic risk, not a code exploit by itself."
+    },
+    {
+      "id": "ROUNDING_HOTSPOTS",
+      "severity": "info",
+      "title": "Invariant and rounding-sensitive math hotspots detected",
+      "line": null,
+      "detail": "Manual math-differential review recommended around: get_D(; get_y(; get_y_D(; dy: uint256 = xp[j] - y - 1; D = (Ann * S + D_P * N_COINS)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "totalSupply",
+      "signature": "def totalSupply() -> uint256: view",
+      "line": 9,
+      "decorators": [],
+      "external": false,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "_A",
+      "signature": "def _A() -> uint256:",
+      "line": 150,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "A",
+      "signature": "def A() -> uint256:",
+      "line": 172,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "_xp",
+      "signature": "def _xp() -> uint256[N_COINS]:",
+      "line": 178,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "_xp_mem",
+      "signature": "def _xp_mem(_balances: uint256[N_COINS]) -> uint256[N_COINS]:",
+      "line": 187,
+      "decorators": [
+        "pure",
+        "internal"
+      ],
+      "external": false,
+      "view": false,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "get_D",
+      "signature": "def get_D(xp: uint256[N_COINS], amp: uint256) -> uint256:",
+      "line": 196,
+      "decorators": [
+        "pure",
+        "internal"
+      ],
+      "external": false,
+      "view": false,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "get_D_mem",
+      "signature": "def get_D_mem(_balances: uint256[N_COINS], amp: uint256) -> uint256:",
+      "line": 224,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "get_virtual_price",
+      "signature": "def get_virtual_price() -> uint256:",
+      "line": 230,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "calc_token_amount",
+      "signature": "def calc_token_amount(amounts: uint256[N_COINS], deposit: bool) -> uint256:",
+      "line": 244,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "add_liquidity",
+      "signature": "def add_liquidity(amounts: uint256[N_COINS], min_mint_amount: uint256):",
+      "line": 271,
+      "decorators": [
+        "external",
+        "nonreentrant"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": true,
+      "raw_call_count": 1,
+      "assert_owner": false,
+      "assert_not_killed": true,
+      "transfer_from_count": 1,
+      "transfer_count": 0,
+      "self_writes": [
+        "balances"
+      ]
+    },
+    {
+      "name": "get_y",
+      "signature": "def get_y(i: int128, j: int128, x: uint256, xp_: uint256[N_COINS]) -> uint256:",
+      "line": 357,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "get_dy",
+      "signature": "def get_dy(i: int128, j: int128, dx: uint256) -> uint256:",
+      "line": 403,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "get_dy_underlying",
+      "signature": "def get_dy_underlying(i: int128, j: int128, dx: uint256) -> uint256:",
+      "line": 417,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "exchange",
+      "signature": "def exchange(i: int128, j: int128, dx: uint256, min_dy: uint256):",
+      "line": 432,
+      "decorators": [
+        "external",
+        "nonreentrant"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": true,
+      "raw_call_count": 2,
+      "assert_owner": false,
+      "assert_not_killed": true,
+      "transfer_from_count": 1,
+      "transfer_count": 1,
+      "self_writes": [
+        "balances"
+      ]
+    },
+    {
+      "name": "remove_liquidity",
+      "signature": "def remove_liquidity(_amount: uint256, min_amounts: uint256[N_COINS]):",
+      "line": 499,
+      "decorators": [
+        "external",
+        "nonreentrant"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": true,
+      "raw_call_count": 1,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 1,
+      "self_writes": []
+    },
+    {
+      "name": "remove_liquidity_imbalance",
+      "signature": "def remove_liquidity_imbalance(amounts: uint256[N_COINS], max_burn_amount: uint256):",
+      "line": 530,
+      "decorators": [
+        "external",
+        "nonreentrant"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": true,
+      "raw_call_count": 1,
+      "assert_owner": false,
+      "assert_not_killed": true,
+      "transfer_from_count": 0,
+      "transfer_count": 1,
+      "self_writes": [
+        "balances"
+      ]
+    },
+    {
+      "name": "get_y_D",
+      "signature": "def get_y_D(A_: uint256, i: int128, xp: uint256[N_COINS], D: uint256) -> uint256:",
+      "line": 585,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "_calc_withdraw_one_coin",
+      "signature": "def _calc_withdraw_one_coin(_token_amount: uint256, i: int128) -> (uint256, uint256):",
+      "line": 631,
+      "decorators": [
+        "view",
+        "internal"
+      ],
+      "external": false,
+      "view": true,
+      "internal": true,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "calc_withdraw_one_coin",
+      "signature": "def calc_withdraw_one_coin(_token_amount: uint256, i: int128) -> uint256:",
+      "line": 665,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "remove_liquidity_one_coin",
+      "signature": "def remove_liquidity_one_coin(_token_amount: uint256, i: int128, min_amount: uint256):",
+      "line": 671,
+      "decorators": [
+        "external",
+        "nonreentrant"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": true,
+      "raw_call_count": 1,
+      "assert_owner": false,
+      "assert_not_killed": true,
+      "transfer_from_count": 0,
+      "transfer_count": 1,
+      "self_writes": []
+    },
+    {
+      "name": "ramp_A",
+      "signature": "def ramp_A(_future_A: uint256, _future_time: uint256):",
+      "line": 703,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "future_A",
+        "future_A_time",
+        "initial_A",
+        "initial_A_time"
+      ]
+    },
+    {
+      "name": "stop_ramp_A",
+      "signature": "def stop_ramp_A():",
+      "line": 721,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "future_A",
+        "future_A_time",
+        "initial_A",
+        "initial_A_time"
+      ]
+    },
+    {
+      "name": "commit_new_fee",
+      "signature": "def commit_new_fee(new_fee: uint256, new_admin_fee: uint256):",
+      "line": 735,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "admin_actions_deadline",
+        "future_admin_fee",
+        "future_fee"
+      ]
+    },
+    {
+      "name": "apply_new_fee",
+      "signature": "def apply_new_fee():",
+      "line": 750,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "admin_actions_deadline",
+        "admin_fee",
+        "fee"
+      ]
+    },
+    {
+      "name": "revert_new_parameters",
+      "signature": "def revert_new_parameters():",
+      "line": 765,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "admin_actions_deadline"
+      ]
+    },
+    {
+      "name": "commit_transfer_ownership",
+      "signature": "def commit_transfer_ownership(_owner: address):",
+      "line": 772,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "future_owner",
+        "transfer_ownership_deadline"
+      ]
+    },
+    {
+      "name": "apply_transfer_ownership",
+      "signature": "def apply_transfer_ownership():",
+      "line": 784,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "owner",
+        "transfer_ownership_deadline"
+      ]
+    },
+    {
+      "name": "revert_transfer_ownership",
+      "signature": "def revert_transfer_ownership():",
+      "line": 797,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "transfer_ownership_deadline"
+      ]
+    },
+    {
+      "name": "admin_balances",
+      "signature": "def admin_balances(i: uint256) -> uint256:",
+      "line": 805,
+      "decorators": [
+        "view",
+        "external"
+      ],
+      "external": true,
+      "view": true,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": false,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": []
+    },
+    {
+      "name": "withdraw_admin_fees",
+      "signature": "def withdraw_admin_fees():",
+      "line": 810,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 1,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 1,
+      "self_writes": []
+    },
+    {
+      "name": "donate_admin_fees",
+      "signature": "def donate_admin_fees():",
+      "line": 832,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "balances"
+      ]
+    },
+    {
+      "name": "kill_me",
+      "signature": "def kill_me():",
+      "line": 839,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "is_killed"
+      ]
+    },
+    {
+      "name": "unkill_me",
+      "signature": "def unkill_me():",
+      "line": 846,
+      "decorators": [
+        "external"
+      ],
+      "external": true,
+      "view": false,
+      "internal": false,
+      "nonreentrant": false,
+      "raw_call_count": 0,
+      "assert_owner": true,
+      "assert_not_killed": false,
+      "transfer_from_count": 0,
+      "transfer_count": 0,
+      "self_writes": [
+        "is_killed"
+      ]
+    }
+  ]
+}

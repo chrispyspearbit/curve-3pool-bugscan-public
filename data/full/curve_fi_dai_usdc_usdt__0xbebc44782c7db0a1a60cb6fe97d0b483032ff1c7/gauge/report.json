@@ -1,0 +1,557 @@
+{
+  "address": "0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a",
+  "curve_api_gaugeAddress": "0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a",
+  "code": {
+    "contract_name": "Vyper_contract",
+    "compiler_version": "vyper:0.2.4",
+    "language": "vyper",
+    "etherscan_code_url": "https://etherscan.io/address/0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a#code",
+    "constructor_args_hex": "0000000000000000000000006c3f90f043a72fa612cbac8115ee7e52bde6e490000000000000000000000000d061d61a4d941c39e5453435b6345dc261c2fce0",
+    "constructor_args_decoded": {
+      "args_hex": "0000000000000000000000006c3f90f043a72fa612cbac8115ee7e52bde6e490000000000000000000000000d061d61a4d941c39e5453435b6345dc261c2fce0",
+      "types": [
+        "address",
+        "address"
+      ],
+      "names": [
+        "lp_addr",
+        "_minter"
+      ],
+      "values": [
+        {
+          "type": "address",
+          "name": "lp_addr",
+          "value": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490"
+        },
+        {
+          "type": "address",
+          "name": "_minter",
+          "value": "0xd061d61a4d941c39e5453435b6345dc261c2fce0"
+        }
+      ]
+    },
+    "creation_bytecode": {
+      "size_bytes": 6262,
+      "keccak256": "0x3f3fcaad511a9f48911b5900b9c217fa878d93cbcd2270d489b6a3be3db24f46",
+      "sha256": "9acca25151fed0c43eb30e948f006315b075208eb0fc16c8d1c8ed406397cbb3"
+    },
+    "runtime_code": {
+      "size_bytes": 5592,
+      "keccak256": "0xe6db011add14173e6dcb0ae9b1b9676f9512e0228cab345c37dc66c722cbd091",
+      "sha256": "e401f9024e8df36ae99556461ac2aee118e1d3337f26ae1fe0a7825b1df4dd6b"
+    }
+  },
+  "creator": {
+    "address": "0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a",
+    "etherscan_address_url": "https://etherscan.io/address/0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a",
+    "creator_address": "0xbabe61887f1de2713c6f97e567623453d3c79f67",
+    "creator_label": "Curve: Deployer 2",
+    "creation_tx": "0x5cfa6143bd8737373103b9532cb546c1f2db1583ea45d73c3a5fd93620763f8f",
+    "creation_tx_label": "5 yrs 159 days ago"
+  },
+  "deploy": {
+    "creation_tx": "0x5cfa6143bd8737373103b9532cb546c1f2db1583ea45d73c3a5fd93620763f8f",
+    "creator_address": "0xbabe61887f1de2713c6f97e567623453d3c79f67",
+    "deploy_block": 10809479,
+    "deploy_timestamp": 1599415109,
+    "deploy_timestamp_utc": "2020-09-06T17:58:29+00:00"
+  },
+  "state": {
+    "lp_token": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490",
+    "minter": "0xd061d61a4d941c39e5453435b6345dc261c2fce0",
+    "crv_token": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+    "controller": "0x2f50d538606fa9edd2b11e2446beb18c9d5846bb",
+    "totalSupply": "21682813736370621812789828",
+    "working_supply": "9669458296540572730375178",
+    "inflation_rate": "3663926723928765860"
+  },
+  "verified_linkage": {
+    "expected_lp_token": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490",
+    "gauge_lp_token": "0x6c3f90f043a72fa612cbac8115ee7e52bde6e490"
+  },
+  "files": {
+    "source": {
+      "path": "data/full/curve_fi_dai_usdc_usdt__0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7/gauge/source/vyper_contract__0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a.vy",
+      "lines": 313,
+      "bytes": 11178,
+      "sha256": "f1c7eed16a8a0930f40f222a6c2dfe993893f3f189db076ebab76cecd5292fa9"
+    },
+    "abi": {
+      "path": "data/full/curve_fi_dai_usdc_usdt__0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7/gauge/abi/abi__0xbfcf63294ad7105dea65aa58f8ae5be2d9d0952a.json",
+      "bytes": 7956,
+      "sha256": "55e30eb9b3d9f4cda9c3b3fd3d19fb76243ca04f6284611523b4049e0581ec1c"
+    },
+    "report_json": {
+      "path": "data/full/curve_fi_dai_usdc_usdt__0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7/gauge/report.json",
+      "bytes": 13786,
+      "sha256": "c0ee1be1795c4e54a1f601ff42a248637c9e07dc844cb5f2cbf9d80347dc4171"
+    }
+  },
+  "abi_summary": {
+    "present": true,
+    "functions_count": 26,
+    "events_count": 3,
+    "has_constructor": true,
+    "constructor_inputs": [
+      {
+        "type": "address",
+        "name": "lp_addr"
+      },
+      {
+        "type": "address",
+        "name": "_minter"
+      }
+    ],
+    "functions": [
+      {
+        "signature": "approved_to_deposit(address,address)",
+        "selector": "0xe1522536",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          },
+          {
+            "type": "address",
+            "name": "arg1"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "balanceOf(address)",
+        "selector": "0x70a08231",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "claimable_tokens(address)",
+        "selector": "0x33134583",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "addr"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "controller()",
+        "selector": "0xf77c4791",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "crv_token()",
+        "selector": "0x76d8b117",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "deposit(uint256)",
+        "selector": "0xb6b55f25",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "deposit(uint256,address)",
+        "selector": "0x6e553f65",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "_value"
+          },
+          {
+            "type": "address",
+            "name": "addr"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "future_epoch_time()",
+        "selector": "0xbe5d1be9",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "inflation_rate()",
+        "selector": "0x180692d0",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "integrate_checkpoint()",
+        "selector": "0xd31f3f6d",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "integrate_checkpoint_of(address)",
+        "selector": "0x9bd324f2",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "integrate_fraction(address)",
+        "selector": "0x09400707",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "integrate_inv_supply(uint256)",
+        "selector": "0xfec8ee0c",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "integrate_inv_supply_of(address)",
+        "selector": "0xde263bfa",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "kick(address)",
+        "selector": "0x96c55175",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "addr"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "lp_token()",
+        "selector": "0x82c63066",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "minter()",
+        "selector": "0x07546172",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "period()",
+        "selector": "0xef78d4fd",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "int128",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "period_timestamp(uint256)",
+        "selector": "0x7598108c",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "set_approve_deposit(address,bool)",
+        "selector": "0x1d2747d4",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "addr"
+          },
+          {
+            "type": "bool",
+            "name": "can_deposit"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "totalSupply()",
+        "selector": "0x18160ddd",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "user_checkpoint(address)",
+        "selector": "0x4b820093",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "addr"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "voting_escrow()",
+        "selector": "0xdfe05031",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "withdraw(uint256)",
+        "selector": "0x2e1a7d4d",
+        "stateMutability": "nonpayable",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "_value"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "signature": "working_balances(address)",
+        "selector": "0x13ecb1ca",
+        "stateMutability": "view",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "arg0"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "signature": "working_supply()",
+        "selector": "0x17e28089",
+        "stateMutability": "view",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "signature": "Deposit(address,uint256)",
+        "topic0": "0xe1fffcc4923d04b559f4d29a8bfc6cda04eb5b0d3c460751c2402c5c5cc9109c",
+        "anonymous": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "provider",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "value",
+            "indexed": false
+          }
+        ],
+        "indexed": [
+          "provider"
+        ]
+      },
+      {
+        "signature": "UpdateLiquidityLimit(address,uint256,uint256,uint256,uint256)",
+        "topic0": "0x7ecd84343f76a23d2227290e0288da3251b045541698e575a5515af4f04197a3",
+        "anonymous": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "user",
+            "indexed": false
+          },
+          {
+            "type": "uint256",
+            "name": "original_balance",
+            "indexed": false
+          },
+          {
+            "type": "uint256",
+            "name": "original_supply",
+            "indexed": false
+          },
+          {
+            "type": "uint256",
+            "name": "working_balance",
+            "indexed": false
+          },
+          {
+            "type": "uint256",
+            "name": "working_supply",
+            "indexed": false
+          }
+        ],
+        "indexed": []
+      },
+      {
+        "signature": "Withdraw(address,uint256)",
+        "topic0": "0x884edad9ce6fa2440d8a54cc123490eb96d2768479d49ff9c7366125a9424364",
+        "anonymous": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "provider",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "value",
+            "indexed": false
+          }
+        ],
+        "indexed": [
+          "provider"
+        ]
+      }
+    ]
+  }
+}
